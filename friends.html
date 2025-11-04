@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Friends - SocialHub</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navbar (same as index.html) -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">🌐</span>
+                    <span class="logo-text">SocialHub</span>
+                </a>
+            </div>
+            <div class="nav-center">
+                <a href="index.html" class="nav-link">🏠 Home</a>
+                <a href="profile.html" class="nav-link">👤 Profile</a>
+                <a href="friends.html" class="nav-link active">👥 Friends</a>
+                <a href="messages.html" class="nav-link">💬 Messages</a>
+                <a href="notifications.html" class="nav-link">🔔 Notifications</a>
+            </div>
+            <div class="nav-right">
+                <button class="btn-logout" onclick="handleLogout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Friends Page Content -->
+    <div class="main-wrapper" style="padding-top: 80px;">
+        <main style="grid-column: 1 / -1;">
+            <div style="background: white; border-radius: 12px; padding: 24px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); max-width: 900px; margin: 0 auto;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                    <h1 style="font-size: 28px; font-weight: 700;">Friends (234)</h1>
+                    <input type="text" id="friends-search" placeholder="Search friends..." style="padding: 12px 16px; border: 1px solid #e5e7eb; border-radius: 20px; width: 300px; font-size: 14px;">
+                </div>
+                <div id="friends-list"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About SocialHub</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="#" class="social-icon">📘</a>
+                    <a href="#" class="social-icon">🐦</a>
+                    <a href="#" class="social-icon">📷</a>
+                    <a href="#" class="social-icon">🔗</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 SocialHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script src="js/friends.js"></script>
+</body>
+</html>

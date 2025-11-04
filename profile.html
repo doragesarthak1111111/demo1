@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - SocialHub</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation Bar (Same as Home) -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">🌐</span>
+                    <span class="logo-text">SocialHub</span>
+                </a>
+                <div class="search-bar-nav">
+                    <input type="text" id="nav-search" placeholder="Search users, posts, or groups...">
+                    <button class="search-btn">🔍</button>
+                </div>
+            </div>
+            <div class="nav-center">
+                <a href="index.html" class="nav-link">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-text">Home</span>
+                </a>
+                <a href="profile.html" class="nav-link active">
+                    <span class="nav-icon">👤</span>
+                    <span class="nav-text">Profile</span>
+                </a>
+                <a href="friends.html" class="nav-link">
+                    <span class="nav-icon">👥</span>
+                    <span class="nav-text">Friends</span>
+                </a>
+                <a href="messages.html" class="nav-link">
+                    <span class="nav-icon">💬</span>
+                    <span class="nav-text">Messages</span>
+                    <span class="badge">3</span>
+                </a>
+                <a href="notifications.html" class="nav-link">
+                    <span class="nav-icon">🔔</span>
+                    <span class="nav-text">Notifications</span>
+                    <span class="badge">5</span>
+                </a>
+            </div>
+            <div class="nav-right">
+                <button class="btn-logout" onclick="handleLogout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Profile Page Content -->
+    <div class="profile-container">
+        <!-- Profile Header -->
+        <div class="profile-header-card">
+            <div class="cover-photo">
+                <img src="https://via.placeholder.com/1200x400/3498db" alt="Cover Photo" id="cover-photo-img">
+                <button class="edit-cover-btn" onclick="editCoverPhoto()">📷 Edit Cover</button>
+            </div>
+            <div class="profile-info-header">
+                <div class="profile-picture-container">
+                    <img src="https://via.placeholder.com/150" alt="Profile Picture" class="profile-picture" id="profile-picture-img">
+                    <button class="edit-profile-pic-btn" onclick="editProfilePicture()">📷</button>
+                </div>
+                <div class="profile-details-header">
+                    <h1 class="profile-name">Your Name</h1>
+                    <p class="profile-username">@yourname</p>
+                    <p class="profile-bio">Living life to the fullest | Tech enthusiast | Travel lover 🌍✈️</p>
+                    <div class="profile-meta">
+                        <span>📍 New York, USA</span>
+                        <span>🔗 yourwebsite.com</span>
+                        <span>📅 Joined January 2024</span>
+                    </div>
+                </div>
+                <div class="profile-actions">
+                    <button class="btn-primary" onclick="openEditProfileModal()">✏️ Edit Profile</button>
+                    <button class="btn-secondary">⚙️ Settings</button>
+                </div>
+            </div>
+            <div class="profile-stats-bar">
+                <div class="stat-item">
+                    <strong>234</strong>
+                    <span>Posts</span>
+                </div>
+                <div class="stat-item">
+                    <strong>1.2K</strong>
+                    <span>Friends</span>
+                </div>
+                <div class="stat-item">
+                    <strong>340</strong>
+                    <span>Following</span>
+                </div>
+                <div class="stat-item">
+                    <strong>2.5K</strong>
+                    <span>Followers</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Content -->
+        <div class="profile-content-wrapper">
+            <!-- Left Sidebar -->
+            <aside class="profile-sidebar">
+                <div class="sidebar-card">
+                    <h4>About</h4>
+                    <div class="about-section">
+                        <div class="about-item">
+                            <span class="about-icon">💼</span>
+                            <div>
+                                <strong>Works at</strong>
+                                <p>Tech Company Inc.</p>
+                            </div>
+                        </div>
+                        <div class="about-item">
+                            <span class="about-icon">🎓</span>
+                            <div>
+                                <strong>Studied at</strong>
+                                <p>University Name</p>
+                            </div>
+                        </div>
+                        <div class="about-item">
+                            <span class="about-icon">🏠</span>
+                            <div>
+                                <strong>Lives in</strong>
+                                <p>New York, USA</p>
+                            </div>
+                        </div>
+                        <div class="about-item">
+                            <span class="about-icon">❤️</span>
+                            <div>
+                                <strong>Relationship</strong>
+                                <p>Single</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h4>Photos</h4>
+                    <div class="photos-grid">
+                        <img src="https://via.placeholder.com/100" alt="Photo 1">
+                        <img src="https://via.placeholder.com/100" alt="Photo 2">
+                        <img src="https://via.placeholder.com/100" alt="Photo 3">
+                        <img src="https://via.placeholder.com/100" alt="Photo 4">
+                        <img src="https://via.placeholder.com/100" alt="Photo 5">
+                        <img src="https://via.placeholder.com/100" alt="Photo 6">
+                    </div>
+                    <button class="view-all-btn">View All Photos</button>
+                </div>
+
+                <div class="sidebar-card">
+                    <h4>Friends (234)</h4>
+                    <div id="friends-preview" class="friends-preview-grid"></div>
+                    <button class="view-all-btn" onclick="location.href='friends.html'">View All Friends</button>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="profile-main-content">
+                <div class="profile-tabs">
+                    <button class="tab-button active" onclick="switchTab('posts')">📝 Posts</button>
+                    <button class="tab-button" onclick="switchTab('about')">ℹ️ About</button>
+                    <button class="tab-button" onclick="switchTab('friends')">👥 Friends</button>
+                    <button class="tab-button" onclick="switchTab('photos')">📷 Photos</button>
+                    <button class="tab-button" onclick="switchTab('videos')">🎥 Videos</button>
+                </div>
+
+                <div id="posts-tab" class="tab-content active">
+                    <!-- Create Post (Only on own profile) -->
+                    <div class="create-post-card">
+                        <div class="create-post-header">
+                            <img src="https://via.placeholder.com/48" alt="Your avatar" class="avatar">
+                            <input type="text" placeholder="What's on your mind?" class="create-post-input" onclick="openPostModal()">
+                        </div>
+                    </div>
+
+                    <!-- User's Posts -->
+                    <div id="user-posts" class="posts-feed"></div>
+                </div>
+
+                <div id="about-tab" class="tab-content">
+                    <div class="about-detailed-card">
+                        <h3>Overview</h3>
+                        <p class="about-bio">Living life to the fullest | Tech enthusiast | Travel lover 🌍✈️</p>
+                        
+                        <h4>Work and Education</h4>
+                        <div class="info-list">
+                            <div class="info-item">💼 Works at <strong>Tech Company Inc.</strong></div>
+                            <div class="info-item">🎓 Studied at <strong>University Name</strong></div>
+                            <div class="info-item">📚 Studied Computer Science</div>
+                        </div>
+
+                        <h4>Places Lived</h4>
+                        <div class="info-list">
+                            <div class="info-item">🏠 Lives in <strong>New York, USA</strong></div>
+                            <div class="info-item">📍 From <strong>Los Angeles, USA</strong></div>
+                        </div>
+
+                        <h4>Contact Information</h4>
+                        <div class="info-list">
+                            <div class="info-item">📧 Email: your.email@example.com</div>
+                            <div class="info-item">📞 Phone: +1 234 567 8900</div>
+                            <div class="info-item">🔗 Website: yourwebsite.com</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="friends-tab" class="tab-content">
+                    <div class="friends-grid" id="all-friends-grid"></div>
+                </div>
+
+                <div id="photos-tab" class="tab-content">
+                    <div class="photos-large-grid" id="all-photos-grid"></div>
+                </div>
+
+                <div id="videos-tab" class="tab-content">
+                    <div class="videos-grid" id="all-videos-grid"></div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div id="edit-profile-modal" class="modal hidden">
+        <div class="modal-overlay" onclick="closeEditProfileModal()"></div>
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3>Edit Profile</h3>
+                <button class="modal-close" onclick="closeEditProfileModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" class="form-input" value="Your Name" id="edit-name">
+                </div>
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" class="form-input" value="yourname" id="edit-username">
+                </div>
+                <div class="form-group">
+                    <label>Bio</label>
+                    <textarea class="form-textarea" id="edit-bio">Living life to the fullest | Tech enthusiast | Travel lover 🌍✈️</textarea>
+                </div>
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" class="form-input" value="New York, USA" id="edit-location">
+                </div>
+                <div class="form-group">
+                    <label>Website</label>
+                    <input type="url" class="form-input" value="yourwebsite.com" id="edit-website">
+                </div>
+                <div class="form-group">
+                    <label>Work</label>
+                    <input type="text" class="form-input" value="Tech Company Inc." id="edit-work">
+                </div>
+                <div class="form-group">
+                    <label>Education</label>
+                    <input type="text" class="form-input" value="University Name" id="edit-education">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="closeEditProfileModal()">Cancel</button>
+                <button class="btn-post" onclick="saveProfileChanges()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About SocialHub</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="#" class="social-icon">📘</a>
+                    <a href="#" class="social-icon">🐦</a>
+                    <a href="#" class="social-icon">📷</a>
+                    <a href="#" class="social-icon">🔗</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 SocialHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="js/app.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>
